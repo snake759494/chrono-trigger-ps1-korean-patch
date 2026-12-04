@@ -335,6 +335,10 @@ def patch_common(o,lab):
       tab=((o.r(u)&0xffff)<<16)+(((v&0xffff)^0x8000)-0x8000)
       h=struct.unpack_from('<I',o.d,tab+4-OB)[0]
       o.a(z+8,'lbu s1,0x10(sp)\nj 0x%x\nnop'%h)
+      # 모르는 코드(0x21~0x3F)를 만나면 제자리걸음하며 멈추므로 글 끝(0)으로 처리. 빈 자리는 안 쓰게 된 사전 코드
+      c=o.find(lambda w:w==0x2c620021,z,90); assert o.r(c+4)>>16==0x1040 and o.r(c+8)>>26==15
+      f0=struct.unpack_from('<I',o.d,tab-OB)[0]; g=z+0x40
+      o.a(g,'move s1,zero\nj 0x%x\nnop'%f0); o.w(c+4,0x10400000|((g-c-8)>>2)&0xffff)
     # 4) 이름 문자열 리더 : CMP 1 / CMP 2 연속부
     W=[o.r(OB+4*i) for i in range(len(o.d)//4)]
     c=0
