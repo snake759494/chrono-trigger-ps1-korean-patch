@@ -1,0 +1,10 @@
+work/
+*.bin
+*.BIN
+*.cue
+*.xdelta
+*.ttf
+*.bdf
+*.dll
+*.state
+__pycache__/
