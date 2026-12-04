@@ -73,6 +73,13 @@ def apply(n,o,lab,dat):
         for a in (0x800b74fc,0x800feee8,0x800fefc8):
             assert o.r(a)==jal(0x80036b24); o.w(a,jal(lab['bankload']))
         o.w(0x800b74fc,jal(lab['b8load']));assert o.r(0x800b74dc)==0x10620009 and o.r(0x800b74e4)==0xac834868;o.w(0x800b74dc,0);o.w(0x800b74e4,0)
+        # 보물상자 획득 문구: 대사 뱅크가 아니라 이 사본(RAM 0x8014AC10)에서 직접 읽는다
+        t=0x27c10;assert dat[t:t+31]==rom[0x36ac10:0x36ac2f] and not any(dat[t+0x1f:t+0x100])
+        p=t+10
+        for i in range(5):
+            b=codec.enc(codec.TR.get('36AC10:%d'%i) or '')+bytes(1)
+            struct.pack_into('<H',dat,t+2*i,0xac10+p-t);dat[p:p+len(b)]=b;p+=len(b)
+        assert p<=t+0x100
     namefields(n,dat)
     hooks.install(n,o,lab)
     # 탁점 분리 제거
