@@ -73,6 +73,9 @@ def apply(n,o,lab,dat):
         for a in (0x800b74fc,0x800feee8,0x800fefc8):
             assert o.r(a)==jal(0x80036b24); o.w(a,jal(lab['bankload']))
         o.w(0x800b74fc,jal(lab['b8load']));assert o.r(0x800b74dc)==0x10620009 and o.r(0x800b74e4)==0xac834868;o.w(0x800b74dc,0);o.w(0x800b74e4,0)
+        # PS1판은 특정 맵·대사 번호(26개)를 코드 안 일본어 문자열로 바꿔치기한다 → 건너뛰고 대사표 번역을 쓴다
+        assert o.r(0x801071a4)==0x3c058002 and o.r(0x801071a8)==0x3c028011
+        o.w(0x801071a4,0x08000000|(0x801071d4>>2&0x3ffffff),0)
         # 보물상자 획득 문구: 대사 뱅크가 아니라 이 사본(RAM 0x8014AC10)에서 직접 읽는다
         t=0x27c10;assert dat[t:t+31]==rom[0x36ac10:0x36ac2f] and not any(dat[t+0x1f:t+0x100])
         p=t+10

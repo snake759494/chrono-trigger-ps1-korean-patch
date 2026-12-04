@@ -406,6 +406,12 @@ sltiu t6,t6,6
 bnez t6,hu2
 addiu t6,t5,-0x80
 sltiu t6,t6,0x65
+bnez t6,hu2
+lhu t5,-2(t1)                 # 이름 매크로의 번호칸이 바뀜
+nop
+andi t5,t5,0xff
+addiu t6,t5,-0x4a
+sltiu t6,t6,6
 beqz t6,hu3
 nop
 hu2:                          # 한글칸이 바뀜 → 윗줄+이 줄 그림자맵 무효화
@@ -431,6 +437,8 @@ bnez t3,hu1
 nop
 jal 0x8014a728
 nop
+jal 0x80053f8c                # 원래 코드의 전송이 끝나기를 기다린다
+move a0,zero
 {la('a0',0x80098b08)}
 addiu a1,zero,7
 jal scan
@@ -444,6 +452,8 @@ addiu sp,sp,-32
 sw ra,16(sp)
 jal 0x8014a604
 nop
+jal 0x80053f8c                # 원래 코드의 전송이 끝나기를 기다린다
+move a0,zero
 {la('a0',0x80099148)}
 addiu a1,zero,3
 jal scan
@@ -469,6 +479,8 @@ addiu t1,t0,-0x4a
 sltiu t1,t1,6
 beqz t1,sc3
 addiu t1,t0,-0x80
+slti t2,s4,26                 # 메시지 창 글자 타일 4a~4f(26~31열)는 매크로가 아니다
+beqz t2,sc9
 move a1,t0
 lhu a2,2(s1)
 jal namestr
@@ -621,9 +633,16 @@ addiu s7,s7,1
 srl s7,s7,1                   # hw 폭
 slti t0,s7,8
 beqz t0,sce
-nop
+sll t1,s4,2
 addiu s7,zero,8
 sce:
+subu t1,zero,t1
+addiu t1,t1,128               # 32열(x=384)을 넘으면 창 테두리 조각을 덮는다
+slt t0,t1,s7
+beqz t0,scz
+nop
+move s7,t1
+scz:
 # 버퍼 폭 압축(192B→폭)
 {la('t0',BUF)}
 move t1,t0

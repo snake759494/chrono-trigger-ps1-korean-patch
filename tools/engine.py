@@ -31,6 +31,16 @@ def asm(src,addr):
                 for k in [k for k in lab if lab[k]==a]: lab[k]=a+4   # 라벨이 바로 앞이면 이동
                 L.append((a,'nop'));a+=4
         L.append((a,ln));a+=4
+    # 지연슬롯의 로드는 다음(점프한 곳·이어지는 곳) 첫 명령에서 아직 못 쓴다 (실기)
+    at={a:ln for a,ln in L}
+    for a,ln in L:
+        m=re.match(r'(j|jal|b\w*)\s+(?:.*,)?\s*(\w+)$',ln);q=re.match(r'(lw|lh|lhu|lb|lbu)\s+\$?(\w+)',at.get(a+4,''))
+        if not m or not q: continue
+        for b in {lab.get(m[2])}|(set() if m[1] in('j','jal','b') else {a+8}):
+            y=at.get(b,'')
+            z=y.split(None,1)[1] if ' ' in y else ''
+            if y[:1]!='s' or y[:2] in('sl','sr','su'): z=z.split(',',1)[1] if ',' in z and y[0]!='b' else z
+            if re.search(r'(?<!\w)%s(?!\w)'%q[2],z): print('로드지연!',hex(a),ln,'|',at[a+4],'|',hex(b),y)
     out=bytearray()
     for a,ln in L:
         ln=re.sub(r'\b(\w+)$',lambda m:hex(lab[m[1]]) if m[1] in lab else m[1],ln)
@@ -247,6 +257,7 @@ lui t4,0x8006
 addiu t6,t0,0xc0
 beqz t9,blgo
 lw t3,0x4868(t4)
+nop
 bne t3,t6,blgo
 lw t2,0(t5)
 nop
