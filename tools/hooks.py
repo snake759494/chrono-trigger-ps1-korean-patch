@@ -697,6 +697,10 @@ def install(n,o,lab):
         x=o.r(0x800dd674); o.w(0x800dd670,jal(lab['mh']),x)
         assert o.r(0x800dd2a8)==0x94420000; o.w(0x800dd2a8,jal(lab['mbg2']),0)
         assert o.r(0x800d724c)==0x90a20000,hex(o.r(0x800d724c)); o.w(0x800d724c,jal(lab['mcnt']))
+        # 빈칸 채우기(코드 8)의 개수를 원본은 글이 어느 뱅크에 있든 0x8017xxxx에서 읽는다(액세서리를 골라 놓을 때).
+        # 그 자리가 한글 글꼴의 0이면 65536칸을 채워 멈추므로, 현재 뱅크(0x1f8003d2)에서 읽게 한다
+        assert o.r(0x800ada4c)==0x3c058017 and o.r(0x800ada6c)==0xa7a20012 and o.r(0x800ada70)==0x3c101f80
+        o.a(0x800ada44,'lui v1,0x1f80\nlbu v1,0x3d2(v1)\nlhu s3,0x12(sp)\nlui v0,0x8000\nsll v1,v1,16\nor v1,v1,v0\naddu v1,v1,s3\nlbu v0,0(v1)\naddiu s3,s3,1\nsh v0,0x10(sp)\nsh v0,0x12(sp)')
     if n=='BTL':
         c=0
         for i in range(len(o.d)//4):
