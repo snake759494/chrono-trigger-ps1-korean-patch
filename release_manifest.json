@@ -1,12 +1,27 @@
 {
-  "version": "v1.4",
+  "version": "v1.5",
   "game": "Chrono Trigger (Japan) SLPS-02430",
   "patches": [
     {
-      "xdelta": "ChronoTrigger_PS1_KO_v1.4.xdelta",
-      "xdelta_hash": {"size": 22115709, "md5": "5182cfe755c78bfa567decd2390061c1", "sha1": "4ba7fbf84cf6c24873f3655131c863726f313581", "sha256": "799048031276e1e34f29699029faacaf9e3830d5759528bb12665e5cdb3f1a2c"},
-      "source": {"size": 610367520, "md5": "0be6248b5164491a4c3c44dd4beba78e", "sha1": "af9a47c3aaf72581c1d57eb23b52b7124e47d429", "sha256": "2f2a3ab5c8c16c80aa441f1a2ba0a4f50c01eb4390e89200d1540ee3f5671596"},
-      "result": {"size": 610367520, "md5": "7e04547f12ac6dc6d54e9b1eb346c756", "sha1": "9dd7c43d5e943d1c68a29f4c7befb82515a50818", "sha256": "cdad664c086257db7442ec1b900e603d2e33452c37011e63df24c1891dc6f93a"}
+      "xdelta": "ChronoTrigger_PS1_KO_v1.5.xdelta",
+      "xdelta_hash": {
+        "size": 22103922,
+        "md5": "7c023eb5222928ad23aca7e15d4fb087",
+        "sha1": "f3034c0a7e5f3ec1fe7d8af399bd19a372ecd6fc",
+        "sha256": "1e364f781a96e9d5a0aa116ac8459582f1fad8e5554d81c1070447d7bdb77957"
+      },
+      "source": {
+        "size": 610367520,
+        "md5": "0be6248b5164491a4c3c44dd4beba78e",
+        "sha1": "af9a47c3aaf72581c1d57eb23b52b7124e47d429",
+        "sha256": "2f2a3ab5c8c16c80aa441f1a2ba0a4f50c01eb4390e89200d1540ee3f5671596"
+      },
+      "result": {
+        "size": 610367520,
+        "md5": "7dd4da17d88c3f220472715c9966da80",
+        "sha1": "001fa51767566906a27c5be51bdf2d94721e876c",
+        "sha256": "a61fa33350fc8eef03fdf9279007f6b22eb72bdcfd3bc258f19b9852239d87f3"
+      }
     }
   ]
 }

@@ -45,6 +45,7 @@ def asm(src,addr):
     for a,ln in L:
         ln=re.sub(r'\b(\w+)$',lambda m:hex(lab[m[1]]) if m[1] in lab else m[1],ln)
         ln=re.sub(r'\$?\b(zero|at|v[01]|a[0-3]|t[0-9]|s[0-7]|k[01]|gp|sp|fp|ra)\b',r'$\1',ln)
+        if ln.startswith('.word'): out+=struct.pack('<I',int(ln.split()[1],0));continue
         m=re.match(r'(\w+)\s*(.*)',ln);op=m[1]
         if op in('j','jal'):
             w=(2 if op=='j' else 3)<<26|(int(m[2],16)>>2&0x3ffffff)

@@ -41,5 +41,6 @@ def main(only=None):
             z=ovl.enc(blob);assert len(z)<=e-a,(n,hex(len(z)),hex(e-a))
             print(n,hex(len(z)),'/',hex(e-a)); write_at(FL['/GAME1/%s.BIN'%n][0],a,z)
     patches.disc(write_at,FL)
+    import cheatmenu;cheatmenu.apply(write_at,FL)
     flush();print('done',len(W),'sectors')
 if __name__=='__main__': main()
