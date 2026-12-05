@@ -14,7 +14,7 @@ PS1 일본판 **クロノ・トリガー (Chrono Trigger, SLPS-02430)** 비공�
 2. xdeltaUI 같은 도구로 xdelta를 적용합니다. (Patch = xdelta, Source File = 원본 BIN, Output File = 새 파일명)
    - 명령줄:
      ```
-     xdelta3 -d -s "Chrono Trigger (Japan).bin" ChronoTrigger_PS1_KO_v1.7.xdelta "Chrono Trigger (Korean).bin"
+     xdelta3 -d -s "Chrono Trigger (Japan).bin" ChronoTrigger_PS1_KO_v1.8.xdelta "Chrono Trigger (Korean).bin"
      ```
 3. 원본 `.cue` 를 복사해 이름을 바꾸고 `FILE "..."` 줄을 새 `.bin` 파일명으로 고칩니다.
 4. 만들어진 `.cue` 를 DuckStation 등 PS1 에뮬레이터에서 실행합니다.
@@ -24,10 +24,10 @@ PS1 일본판 **クロノ・トリガー (Chrono Trigger, SLPS-02430)** 비공�
 | 원본 BIN 크기 | 610,367,520 바이트 |
 | 원본 BIN MD5 | `0be6248b5164491a4c3c44dd4beba78e` |
 | 원본 BIN SHA-1 | `af9a47c3aaf72581c1d57eb23b52b7124e47d429` |
-| xdelta 크기 | 22,103,659 바이트 |
-| xdelta SHA-256 | `a4b9f006e06fcc1f3330491d1088422de9ffdfa6ad95b3a2498c1c5ced5d9d73` |
-| 결과 BIN MD5 | `d5ac4dd0776573b65bcc09ef93d34875` |
-| 결과 BIN SHA-256 | `4ed3702376be8bb5e8c4b6475e4c6d9d826e7bb1677cb85fd61594ca26221de1` |
+| xdelta 크기 | 22,115,709 바이트 |
+| xdelta SHA-256 | `799048031276e1e34f29699029faacaf9e3830d5759528bb12665e5cdb3f1a2c` |
+| 결과 BIN MD5 | `7e04547f12ac6dc6d54e9b1eb346c756` |
+| 결과 BIN SHA-256 | `cdad664c086257db7442ec1b900e603d2e33452c37011e63df24c1891dc6f93a` |
 
 ## 주의
 - 원본에서 만든 **상태저장(세이브 스테이트)** 은 불러오지 마세요. 글꼴과 문자열 배치가 달라 글자가 깨집니다.
@@ -37,7 +37,6 @@ PS1 일본판 **クロノ・トリガー (Chrono Trigger, SLPS-02430)** 비공�
 ## 한글화 내용
 - 이벤트 대사 약 4,400개 직접 번역
 - 메뉴·전투·상점·저장 화면, 아이템·장비·기술·몬스터 이름과 설명, 이름 입력판
-- 필드·△ 메뉴에서 셀렉트 버튼으로 여는 게임 안 치트 메뉴
 - 부록 모드의 메뉴·설명·도감 이름, 엔딩 그림 속 대사, 스태프 롤
 - 전투 모드 선택, 시대 선택, 한자 아이콘 등 그림 글자 (원본 위치·크기 측정 후 맞춤)
 - 동영상 한글 자막, 타이틀·오프닝 로고 곁의 작은 「크로노 트리거」 표기
