@@ -14,7 +14,7 @@ PS1 일본판 **クロノ・トリガー (Chrono Trigger, SLPS-02430)** 비공�
 2. xdeltaUI 같은 도구로 xdelta를 적용합니다. (Patch = xdelta, Source File = 원본 BIN, Output File = 새 파일명)
    - 명령줄:
      ```
-     xdelta3 -d -s "Chrono Trigger (Japan).bin" ChronoTrigger_PS1_KO_v1.5.xdelta "Chrono Trigger (Korean).bin"
+     xdelta3 -d -s "Chrono Trigger (Japan).bin" ChronoTrigger_PS1_KO_v1.6.xdelta "Chrono Trigger (Korean).bin"
      ```
 3. 원본 `.cue` 를 복사해 이름을 바꾸고 `FILE "..."` 줄을 새 `.bin` 파일명으로 고칩니다.
 4. 만들어진 `.cue` 를 DuckStation 등 PS1 에뮬레이터에서 실행합니다.
@@ -24,10 +24,10 @@ PS1 일본판 **クロノ・トリガー (Chrono Trigger, SLPS-02430)** 비공�
 | 원본 BIN 크기 | 610,367,520 바이트 |
 | 원본 BIN MD5 | `0be6248b5164491a4c3c44dd4beba78e` |
 | 원본 BIN SHA-1 | `af9a47c3aaf72581c1d57eb23b52b7124e47d429` |
-| xdelta 크기 | 22,103,922 바이트 |
-| xdelta SHA-256 | `1e364f781a96e9d5a0aa116ac8459582f1fad8e5554d81c1070447d7bdb77957` |
-| 결과 BIN MD5 | `7dd4da17d88c3f220472715c9966da80` |
-| 결과 BIN SHA-256 | `a61fa33350fc8eef03fdf9279007f6b22eb72bdcfd3bc258f19b9852239d87f3` |
+| xdelta 크기 | 22,103,647 바이트 |
+| xdelta SHA-256 | `a84755e3508e9ae0f3564951f5365a0a823e3b41ca73064a3eda4aa9723603d8` |
+| 결과 BIN MD5 | `77fe5505f6b824aeefd5cebd61236160` |
+| 결과 BIN SHA-256 | `a9f8ae743fbfd113baec446516040050a4905b3678b09024694764829cf0c84f` |
 
 ## 주의
 - 원본에서 만든 **상태저장(세이브 스테이트)** 은 불러오지 마세요. 글꼴과 문자열 배치가 달라 글자가 깨집니다.

@@ -4,7 +4,7 @@
   C VSync(0x80052230) 진입마다 vhook(): tick()으로 켜진 치트의 GameShark 코드표 적용(프레임당 1번), 필드(오버레이 4)·대화창 닫힘에서 SELECT를 누르면 메뉴
 - 엔진 끝 워드 0x800344FC=MAGIC 이 있어야 C가 엔진을 부른다(읽기 전엔 건너뜀).
 - 상태 0x800330E0: +0 켜짐 비트(u16) +2 커서 +4 메뉴 중 +5 SELECT 눌림 +6 이전 패드. 0x800330F0 달리기 토글 상태, 0x800330F8 전투 배속 카운터.
-- 전투 배속(10,11)은 코드표 대신 엔진 안 bstub로 처리(0x80109580의 jal을 바꿈, 끄면 바로 원래 속도).
+- 전투 배속(마지막 비트)은 코드표 대신 엔진 안 bstub로 처리(0x80109580의 jal을 바꿈, 끄면 바로 원래 속도).
 """
 import sys,os,re,struct
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -51,7 +51,7 @@ def glyphs(texts):
 def LA(r,a): return 'lui $%s,0x%x\nori $%s,$%s,0x%x'%(r,a>>16&0xffff,r,r,a&0xffff)
 
 def src(D):
-    c=C;NC=10
+    c=C;NC=len(NAMES)-1
     return f'''
 tick:
 {LA('t9',V)}
@@ -542,7 +542,7 @@ def blob(cht):
     G,gd=glyphs(NAMES+[TITLE,FOOT,ON,OFF,CUR])
     enc=lambda s:bytes(G[c] for c in s)+b'\0'
     wid=lambda s:sum(gd[(G[c]-1)*26] for c in s)
-    L=gs_lines(cht)[:10]
+    L=gs_lines(cht)[:len(NAMES)-1]
     lines=bytearray();ctab=bytearray()
     for cl in L:
         ctab+=struct.pack('<HH',len(lines),len(cl))
